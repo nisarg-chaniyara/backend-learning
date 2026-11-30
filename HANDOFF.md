@@ -1,0 +1,10 @@
+# Session handoff
+
+- **Last updated:** 2026-11-30.
+- **Last active assistant:** Codex.
+- **Current learning:** Phase 1, Lesson 1 — Python Execution Model and Object Fundamentals. Historical conceptual coverage and introductory assessment are recorded in [PROGRESS.md](PROGRESS.md). Shared references, nested copying, and rebinding versus mutation are priorities for practical verification.
+- **Workspace setup:** The learner verified the repository root, `main`, personal Git author identity and GitHub credential username, repository-specific HTTP credential matching, and personal GitHub fetch and push remote. The learner created `.gitignore`, confirmed that it excludes `.venv/` and all existing `.DS_Store` files, and verified 22 intended untracked files and an empty index. Codex reviewed those 22 files by filesystem inspection and found no staging blockers. See [PROGRESS.md](PROGRESS.md) and [DAILY_LOG.md](DAILY_LOG.md).
+- **Python verification:** The initialization confirmed CPython 3.14.9 and pip 26.2.2. The [lesson verification record](notes/phase-01-python-foundations/lesson-01-python-execution-and-object-fundamentals.md#verification) covers the teaching examples.
+- **Next learning action:** Complete Lesson 1 [independent practice](exercises/phase-01-python-foundations/README.md), learner-authored tests, and the [practical assessment](assessments/phase-01-python-foundations/README.md) before beginning [Lesson 2](ROADMAP.md#phase-1--python-foundations). All three remain pending.
+- **Next Git action:** Manually stage the intended files and review the staged diff. Then make the first commit and push. Remote write access verification is pending the first successful push.
+- **Continuity:** Read [AGENTS.md](AGENTS.md) for startup and completion procedures. Codex continuity between VS Code and desktop was historically tested on the same Mac. Release the conversation in the originating interface if switching. Cross-device continuity and Claude Code import execution remain unverified.

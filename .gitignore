@@ -1,0 +1,78 @@
+
+# ==========================================
+# Python virtual environments
+# ==========================================
+.venv/
+venv/
+
+# ==========================================
+# Python bytecode and cache files
+# ==========================================
+__pycache__/
+*.py[cod]
+
+# ==========================================
+# Testing and code quality
+# ==========================================
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# ==========================================
+# Environment variables and secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# Python build and distribution files
+# ==========================================
+build/
+dist/
+*.egg-info/
+
+# ==========================================
+# JavaScript and Node.js
+# ==========================================
+node_modules/
+
+# ==========================================
+# Database files and backups
+# ==========================================
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.dump
+
+# ==========================================
+# Logs
+# ==========================================
+*.log
+
+# ==========================================
+# Operating system files
+# ==========================================
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# IDE and local AI configuration
+# ==========================================
+.idea/
+.vscode/*.local.json
+.claude/settings.local.json
+
+# ==========================================
+# Private keys and credentials
+# ==========================================
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
