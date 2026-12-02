@@ -1,9 +1,64 @@
 # Phase 1 independent practice
 
-Lesson 1 is [Python Execution Model and Object Fundamentals](../../notes/phase-01-python-foundations/lesson-01-python-execution-and-object-fundamentals.md). Practice is pending. Save the learner's implementation and tests in this directory when ready. The [exercise template](../../resources/templates/independent-exercise.md) can be used for future assignments.
+Lesson 1 is [Python Execution Model and Object Fundamentals](../../notes/phase-01-python-foundations/lesson-01-python-execution-and-object-fundamentals.md). Save learner implementations and tests in this directory. Use the [exercise template](../../resources/templates/independent-exercise.md) for future assignments.
 
-## Lesson 1 practice requirements
+## Lesson 1 practical exercise plan
 
-Work with fictional nested order data. Demonstrate the effects of shared references, shallow and deep copying, and reassignment versus mutation. Use distinct inputs for repeated attempts and include an empty or missing collection case where the exercise contract calls for it. Predict which changes should be visible through each reference before running the implementation.
+| Exercise | Scope | Status |
+| --- | --- | --- |
+| 01 — Object Identity and References | Object fundamentals, including equality, identity, shared references, and basic assertions. | Completed in guided mode. |
+| 02 — Object Manipulation | Mutation, reassignment, shallow and deep copying, tuples, augmented assignment, and memoization. | Completed in guided mode. |
+| 03 — Backend Order Management | Manage fictional orders, isolate mutable data, and preserve backups. | Completed. Learner implementation with feedback and ChatGPT-authored tests. |
 
-Submit the implementation, assertions or tests for normal and edge cases, observed results, and a brief explanation of the chosen copy strategy. [Practical assessment](../../assessments/phase-01-python-foundations/README.md) is a separate activity.
+For independent practice, submit the implementation, learner-authored tests, observed results, and an explanation of the behavior and relevant edge cases. See the [practical assessment requirements](../../assessments/phase-01-python-foundations/README.md).
+
+## Exercise 01 review — 2026-12-01
+
+The learner implemented core scenarios A–E independently and corrected Scenario D using string-to-integer conversion after ChatGPT explained integer constant reuse. ChatGPT supplied the remaining conceptual comments, edge cases, and assertions. [Implementation](exercise-01-object-identity/main.py) · [Assertions](exercise-01-object-identity/test_main.py).
+
+**Verification.** From the repository root, ran `.venv/bin/python -E -B exercises/phase-01-python-foundations/exercise-01-object-identity/main.py` and the same command with `test_main.py`. Both exited successfully on CPython 3.14.9. An inline verification run using `.venv/bin/python -E -B -` counted 26 `assert` statements in the syntax tree and traced each once with optimization disabled. All ten scenarios ran as expected. There were zero assertion failures or skips. The import in the test script ran the demonstration, and the printed IDs differed across the two processes in this check.
+
+**Findings.** The comparisons are correct for the stated scope. The initial success banner at `test_main.py:51` reported 24. A change outside this review updated it to 26, and a direct rerun and repeat trace confirmed the updated result. Scenario C's two equal literals at `main.py:49` and `:50` demonstrate shared identity on this runtime. That example alone cannot isolate the small-integer cache from compiler reuse of constants. The CPython identity observations in C and D have only been checked on this version.
+
+**Optional improvements.** A script entry point can keep demonstration output quiet on import when the module becomes reusable. Direct checks for the concrete types printed in H and I would extend the test suite beyond equality and identity. The existing tests cover those comparisons in all ten scenarios. Completion is recorded as partially independent guided practice. Independent test authorship and practical assessment remain pending.
+
+## Exercise 02 review — 2026-12-01
+
+The learner implemented all five scenarios and correctly predicted all three outputs in a separate nested dictionary reference-replacement exercise, as reported by the learner. ChatGPT reviewed the implementation, clarified nested dictionary mutation, revised explanatory comments, and wrote the tests at the learner's request. The learner chose to keep assertions in the test script and leave exception-tracking flags out of the demonstration. The initial tests failed with `AttributeError` because they expected flags absent from `main.py`. The revised tests inspect final objects and use fresh objects for intermediate states and expected exceptions. [Implementation](exercise-02-object-manipulation/main.py) · [Tests](exercise-02-object-manipulation/test_main.py).
+
+**Verification.** From the repository root, ran `.venv/bin/python -E -B exercises/phase-01-python-foundations/exercise-02-object-manipulation/main.py` and the same command with `test_main.py`. Both exited with status 0 on CPython 3.14.9. All five scenarios produced the expected behavior, and the test output began with the same demonstration output as the direct run. The test script printed its success banner. An inline run with `.venv/bin/python -E -B -` counted the assertions from the parsed source, recorded their execution in memory, and traced the exception handlers. Optimization was off and `__debug__` was true. All 42 `assert` statements and both separate expected-exception checks ran and passed. The trace separately observed both handled `TypeError` events in the imported demonstration.
+
+| Scenario | Asserts on `main.py` objects | Asserts on fresh test objects | Expected-exception checks on fresh objects |
+| --- | ---: | ---: | ---: |
+| A — Mutation and reassignment | 3 | 3 | 0 |
+| B — Shallow and deep copy | 12 | 0 | 0 |
+| C — Augmented assignment | 3 | 3 | 0 |
+| D — Tuple immutability | 3 | 6 | 2 |
+| E — Deep copy memoization | 9 | 0 | 0 |
+| **Total** | **30** | **12** | **2** |
+
+**Findings.** No blockers. The output for Scenario C lacks a header, so it appears after Scenario B without a visual boundary (`main.py:59`). The comments describe the demonstrated built-in objects accurately. The explanation at `main.py:120` could explicitly scope the memo guarantee to one copy operation and these lists and dictionaries, since objects can customize copying. The duplicate names in the test script and demonstration are in separate module namespaces. Qualified names like `main.items` still reach the actual demonstration objects.
+
+**Coverage limits.** The suite verifies final values and identities in all five scenarios. A, C, and D recreate intermediate behavior with fresh objects. Those reproductions can pass even if `main.py` changes how it reaches the same final state. For example, removing the first tuple assignment attempt in `main.py` would leave the same final values and would not fail the current test script. The separate review trace verified that both expected errors occurred in the current implementation. The script also relies on an explicit, unoptimized run and its assertions execute at module import.
+
+**Optional improvements.** Add a Scenario C header for readability. If intermediate behavior becomes part of a regression contract, expose it through a callable interface or check the observable demonstration output. Keep checks in the test file. If the scripts are later reused as modules, put runnable demonstrations behind a script entry point.
+
+Completed in guided mode. Exercise 03 is the independent practical assessment. Independent test authorship and the practical result remain pending.
+
+## Exercise 03 review — 2026-12-01
+
+The learner implemented all five tasks. After feedback, they replaced shallow copies with independent copies, stored calculated amounts in the orders, and applied later changes to the live order instead of the backup. The learner reported that the payment-reference and tuple tasks worked on their first attempt. They independently used generator expressions with `sum()`. Generator expressions were used in practice before formal coverage. Fresh dictionary construction, template copying, and factory functions were discussed as design options. Factory functions were a preview.
+
+ChatGPT authored the tests at the learner's request. Independent test writing is deferred until the testing lessons. This exercise supplies practical coding evidence with feedback and assisted verification. [Implementation](exercise-03-backend-order-management/main.py) · [Tests](exercise-03-backend-order-management/test_main.py).
+
+**Verification.** From the repository root, ran `.venv/bin/python -E -B exercises/phase-01-python-foundations/exercise-03-backend-order-management/main.py` and the same command with `test_main.py`. Both exited with status 0 on CPython 3.14.9. All five test groups passed. An inline audit using `.venv/bin/python -E -B -` confirmed `__debug__` was true and optimization was disabled. All 47 source `assert` statements ran, for 56 successful evaluations because some are in loops. The test script's separate expected-`TypeError` check passed on `main.orders`. Tracing also observed the demonstration's own tuple assignment error being handled.
+
+| Record | Product lines | Total quantity | Stored amount | Final status |
+| --- | ---: | ---: | ---: | --- |
+| Current Order 1 | 2 | 4 | 51,500 | Paid |
+| Current Order 2 | 1 | 1 | 20,000 | Processing |
+| Historical Order 1 copy | 2 | 3 | 51,000 | Pending |
+
+The default template stayed unchanged. The audit confirmed that Order 1 was pending before the backup, then confirmed after quantity and address changes, then paid through the same dictionary referenced by `payment_order`. The backup kept its earlier quantity, address, amount, and status. Changing Order 2 through the tuple changed its original dictionary. The attempted replacement of a tuple slot raised `TypeError`, and both slots kept their original references.
+
+**Findings.** No blockers for the five supplied requirements. The exercise updates stored totals after the demonstrated changes. A future edit to an item can leave the stored total stale if the recalculation at `main.py:71` is omitted. The test script checks final values and identities for the supplied data. Its assertions do not directly check the intermediate `confirmed` state or the Order 2 status before tuple mutation. The review trace checked those transitions separately. The backup is an in-memory snapshot and the payment step simulates an alias within one process. No practical score was assigned.
