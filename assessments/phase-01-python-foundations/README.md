@@ -24,3 +24,7 @@ Completion was recorded on 2026-12-02. The conceptual assessment score was 93/10
 | Total | | 124 | 3 |
 
 On CPython 3.14.9, an inline verifier launched each `test_main.py` with `.venv/bin/python -E -B` and counted evaluations using an in-memory syntax-tree audit with assertions enabled. There were zero failures and skips. The totals count runtime evaluations, including repeated assertions inside loops. Independent test writing is deferred to the testing lessons. The practical evidence is unscored. [Exercise reviews](../../exercises/phase-01-python-foundations/README.md)
+
+## Lesson 2 assessment
+
+The [Lesson 2 assessment record](lesson-02-memory-management-assessment.md) contains the ChatGPT-assessed conceptual and interview results and the verified guided exercise counts.

@@ -311,7 +311,19 @@ Tuple assignment failed
 ['draft', 'checked']
 ```
 
-Python first looks up the list in the tuple and extends it in place. It then attempts to store the resulting list reference in the tuple slot. Tuple item assignment raises `TypeError`, even when the proposed reference is the same. The earlier list change remains. Python does not undo that mutation when the later assignment fails. A direct attempt to replace the tuple slot, such as `container[0] = ["new"]`, would fail without changing the list.
+Python first looks up the list and extends it in place. It then tries to put the result back into the tuple slot. The slot cannot be assigned, even if the reference would be the same. The list was already changed when the error occurred.
+
+```text
+Before +=        container slot 0 ──→ list ["draft"]
+                                         ↑
+                                       labels
+
+After TypeError  container slot 0 ──→ same list ["draft", "checked"]
+                                         ↑
+                                       labels
+```
+
+A direct replacement such as `container[0] = ["new"]` raises the same error. That statement has no earlier list extension, so the original list does not change.
 
 In Exercise 02, assertions on `main.items` and `main.container` check the demonstration's final state. The expected-exception checks recreate the operations with fresh objects. They explain the language behavior but can still pass if the demonstration omits an intermediate operation and ends with the same values. To test the implementation directly, run its operation through a callable interface or check its observable output. [Exercise 02 review](../../exercises/phase-01-python-foundations/README.md#exercise-02-review--2026-12-01)
 

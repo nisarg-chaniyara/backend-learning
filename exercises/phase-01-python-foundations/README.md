@@ -62,3 +62,61 @@ ChatGPT authored the tests at the learner's request. Independent test writing is
 The default template stayed unchanged. The audit confirmed that Order 1 was pending before the backup, then confirmed after quantity and address changes, then paid through the same dictionary referenced by `payment_order`. The backup kept its earlier quantity, address, amount, and status. Changing Order 2 through the tuple changed its original dictionary. The attempted replacement of a tuple slot raised `TypeError`, and both slots kept their original references.
 
 **Findings.** No blockers for the five supplied requirements. The exercise updates stored totals after the demonstrated changes. A future edit to an item can leave the stored total stale if the recalculation at `main.py:71` is omitted. The test script checks final values and identities for the supplied data. Its assertions do not directly check the intermediate `confirmed` state or the Order 2 status before tuple mutation. The review trace checked those transitions separately. The backup is an in-memory snapshot and the payment step simulates an alias within one process. No practical score was assigned.
+
+## Lesson 2 memory management practice
+
+Exercises 04 and 05 are complete in guided mode. The learner wrote the implementations with guidance. ChatGPT authored both test suites. [Lesson 2 assessment](../../assessments/phase-01-python-foundations/lesson-02-memory-management-assessment.md)
+
+### Exercise 04 — Memory Management
+
+[Implementation](exercise-04-memory-management/main.py) · [Tests](exercise-04-memory-management/test_main.py)
+
+| Scenario | Source assertions | Runtime assertions passed |
+| --- | ---: | ---: |
+| A — Reference counting | 1 | 1 |
+| B — List capacity | 5 | 5 |
+| C — Circular references | 2 | 2 |
+| D — Traced allocations | 8 | 11 |
+| **Total** | **16** | **19** |
+
+The memory-output helper's assertion executes four times. The direct run reported reference counts `4, 3, 2`. Shallow list sizes grew in steps of 88, 120, and 184 bytes. Manual collections reported 0, then 2 objects. Current traced memory fell from 21.35 MiB to 0.02 MiB after clearing, while the displayed peak stayed at 21.35 MiB. These are observations for the reviewed run. The suite checks parsed program output, including a relative memory decrease. It has no separate expected-exception checks.
+
+**Review.** No blocking defect in the four scenarios. Exact reference and collection counts are observations for the isolated CPython setup. The comment at `main.py:48` explains why the pair remains reachable. A global collection may also find unrelated unreachable objects in a larger process. As an optional improvement for reusable code, restore the previous collector state and stop tracing in `finally` blocks (`main.py:37–54` and `main.py:61–83`).
+
+### Exercise 05 — Backend Memory Management
+
+[Implementation](exercise-05-backend-memory-management/main.py) · [Tests](exercise-05-backend-memory-management/test_main.py)
+
+| Scenario | Source assertions | Runtime assertions passed |
+| --- | ---: | ---: |
+| A — Reachable retention | 7 | 7 |
+| B — FIFO cache | 14 | 14 |
+| C — Standard batch | 6 | 6 |
+| C — Three edge cases | 6 | 18 |
+| **Total** | **33** | **45** |
+
+**Scenario A.** The retained count was 100,000 before and after collection, then zero after clearing the list. The global list kept every dictionary reachable until clearing. Memory figures vary with the process and measurement overhead.
+
+| Observation | Before collection | After collection | After clearing |
+| --- | ---: | ---: | ---: |
+| Learner's historical traced bytes | 22,391,552 | 22,391,616 | 18,256 |
+| Codex direct-run traced bytes | 22,391,552 | 22,391,840 | 18,584 |
+
+**Scenario B.** After 100,000 customer accesses, the cache contained 1,000 keys, from 99000 through 99999. A duplicate access returned the same dictionary and kept key order. Inserting 100000 evicted 99000, leaving 99001 as the oldest. FIFO follows insertion order. LRU follows access recency. Updating the value for an existing built-in dictionary key leaves its insertion position unchanged.
+
+**Scenario C.** The direct trace observed records generated one at a time and both the cache and batch peaked at 1,000 entries. The record and batch counters were updated before each of the 100 standard batch clears.
+
+| Records | Batches observed |
+| ---: | ---: |
+| 100,000 | 100 |
+| 100,500 | 101 |
+| 500 | 1 |
+| 0 | 0 |
+
+The default case runs the actual script. The edge cases split the source at its Scenario C heading, substitute the record count in memory, and execute that section in a fresh namespace. This exercises the learner's loop and checks the emitted group sizes and final state. It depends on the exact heading and assignment text (`test_main.py:137–171`) and does not exercise a callable import API or interactions with the rest of `main.py`. Insertion is a print simulation. The suite offers no evidence about PostgreSQL, real transactions, concurrent calls, or production memory.
+
+**Review.** No blocking defect in the demonstrated cases. The reachable history is intentionally unbounded for the leak demonstration. For reusable code, accept a record iterator, batch limit, and insertion callback so edge cases can exercise an ordinary interface. Consider cache weight and mutability if adapting the cache for production. The suite has no separate expected-exception checks.
+
+### Verification — 2026-12-03
+
+From the repository root, ran both `main.py` demonstrations and both `test_main.py` suites using `.venv/bin/python -E -B`. All supplied test groups passed on CPython 3.14.9. An inline audit with `.venv/bin/python -E -B -` counted the `assert` nodes and recorded each evaluation without changing the files. Optimization was off, and all 64 evaluations passed with zero failures or skips. A separate runtime trace verified the default cache and batch bounds. Both exercises remain guided and unscored.

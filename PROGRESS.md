@@ -21,7 +21,17 @@
 
 Supplemental notes support revision. Exercise 03 records learner-authored implementation and feedback-driven corrections. Factory functions were previewed. Formal coverage of generator expressions and independent test writing remain ahead.
 
-**Next lesson.** Phase 1, Lesson 2 — Python Memory Management. Status: not started.
+**Completed lesson.** Lesson 2 — [Python Memory Management](notes/phase-01-python-foundations/lesson-02-python-memory-management.md). The learner completed the work across 2026-12-02 and 2026-12-03. Completion was recorded after verification on 2026-12-03.
+
+| Evidence area | Status |
+| --- | --- |
+| Conceptual assessment | ChatGPT assessed the learner at **94/100**. Sections A, B, and C were 29/30, 37/40, and 28/30. [Question scores and corrections](assessments/phase-01-python-foundations/lesson-02-memory-management-assessment.md) |
+| Guided practical work | Exercises 04 and 05 passed with **19 and 45 runtime assertions**, respectively. There were no expected-exception checks. ChatGPT authored both suites. The exercises remain unscored, and independent test writing is deferred. [Exercise verification](exercises/phase-01-python-foundations/README.md#lesson-2-memory-management-practice) |
+| Interview preparation | Eight topics completed with ChatGPT. First attempt **77.5/80 (96.875%)**, revised **79/80 (98.75%)**. [Interview guide](interview-preparation/phase-01-python-foundations/lesson-02-interview-preparation.md) |
+| Documentation and runtime | The completion edition had 19 verified Python examples. After the documentation pass, all 18 current examples passed on CPython 3.14.9. Version-specific collector behavior was checked against the tagged official documentation and the local runtime. |
+| Deferred work | Advanced collector algorithms, threshold tuning, promotion experiments, and independent test writing. The database exercise simulated insertion. |
+
+**Next lesson.** Phase 1, Lesson 3 — Python Language Fundamentals, starting with numeric data types in the [roadmap](ROADMAP.md#python-language-fundamentals). Status: not started.
 
 ## Supporting skills and Git setup
 
@@ -37,6 +47,7 @@ Workspace initialization and Git setup are complete. Git and GitHub remain suppo
 | Sensitive-content review | Codex inspected all 22 files using filesystem reads and found no staging blockers. |
 | Initial root commit | `cad4960` with message `chore: initialize backend learning workspace`. The commit contains 22 files and 1,703 insertions. |
 | First push and upstream | The first push succeeded, verifying remote write access. Local `main` tracks `origin/main`. |
-| Post-push verification | The learner reported a clean working tree after the first push. At that checkpoint, local `HEAD` and `origin/main` both referenced `cad4960`. These record updates are subsequent, uncommitted working-directory changes. |
+| Initial post-push checkpoint | The learner reported a clean working tree after the first push. At that checkpoint, local `HEAD` and `origin/main` both referenced `cad4960`. |
+| Lesson 1 Git milestone | The learner reported committing `9c07dd3` on `main` with message `feat(python): complete lesson 01 execution and object fundamentals`. The commit changed 15 files with 1,748 insertions and 70 deletions. The push to `origin/main` succeeded, and the working tree was clean at that reported checkpoint. |
 
-The learner performed the Git checks. [DAILY_LOG.md](DAILY_LOG.md) records the initialization and the later filesystem review.
+The learner performed the Git checks. These entries reflect historical checkpoints. [DAILY_LOG.md](DAILY_LOG.md)

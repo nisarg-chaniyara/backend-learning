@@ -173,7 +173,7 @@ open open!
 
 **Backend application.** A tuple can fix the order of message records while the dictionaries it contains still change if code mutates them.
 
-**Why can `bundle[0] += ["done"]` change the list and raise an error?** List extension happens first. The later attempt to assign into the tuple raises `TypeError`. The earlier extension remains.
+**Why can `bundle[0] += ["done"]` change the list and raise an error?** Python extends the list first. Writing the result back to the tuple slot raises `TypeError`. Both references still reach the list, which now contains the new item. [Before-and-after diagram](../../notes/phase-01-python-foundations/lesson-01-python-execution-and-object-fundamentals.md#testing-expected-exceptions)
 
 ## 6. Shallow copy versus deep copy
 

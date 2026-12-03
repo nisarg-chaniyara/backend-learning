@@ -1,15 +1,21 @@
 # Documentation guide
 
-Write for someone new to the topic, including a first-time programmer. A reader should be able to learn using the lesson and linked prerequisites without conversation history. Start with ordinary English and explain the problem, purpose, operation, alternatives, when to use or avoid the technique, benefits, limitations, and failure modes. Introduce formal terms gradually. Expand acronyms on first use and add important terms to the alphabetical [glossary](glossary.md).
+Always use very simple English. Write short sentences and use familiar words. Begin with a plain explanation of the problem and the idea. Then define new terms and expand abbreviations on their first use. Explain needed backend basics in the lesson or link to a short prerequisite. The reader should be able to learn from these files without opening old conversations or looking elsewhere for basic explanations. Add technical depth after the basic idea is clear.
 
 Use relatable analogies when they help. Label them as simplified mental models and explain meaningful limits. Move from the beginner explanation to developer usage and, where useful, internal engineering details. State which details are language guarantees and which depend on implementation, version, framework, or platform. Preserve accuracy when simplifying.
 
-## Examples and visual explanations
+## Preserve examples and evidence
+
+- Use the examples the learner studied when their source is available. Keep meaningful names, values, object structures, predictions, observed outputs, and incorrect versions that teach a lesson. Explain why the incorrect version fails.
+- Keep a sound existing example when the original is unavailable. Ask for the original if it is needed to explain a specific point. Add an example when it teaches something new or shows a useful application.
+- Label whether a result was observed by the learner, predicted, illustrative, or checked during a new run. Record the runtime when results depend on it. Avoid claims about past learning without evidence.
+
+## Code and diagrams
 
 - Give each major programming concept a small, runnable demonstration when feasible. Label expected output before verification and record actual output after checking. Avoid mixing a demonstration with an independent exercise or giving away assessment answers.
-- Explain meaningful lines in execution order. Identify objects created or shared, what changes and when, why the output follows, and what a relevant edit would change. In larger examples explain logical blocks.
+- State what the example shows, give complete runnable code and its output, then walk through important steps in order. Explain the internal changes and why the output follows. Identify new objects, references that move or disappear, and objects that stay alive. Group larger examples by task and skip repeating basic syntax.
 - Increase complexity gradually. Use a basic case, a variation, a common incorrect approach and its correction, an edge case, and a realistic backend use where applicable. Keep frameworks out of basic examples unless needed.
-- Use diagrams and tables for relationships, flows, and concepts readers often confuse. Label arrows and preserve semantics. For example, a reference arrow shows which object is reached through a name. It conveys no memory layout.
+- Use GitHub-readable Markdown diagrams, such as Mermaid flowcharts and sequence diagrams, ASCII references, before-and-after views, or comparison tables. Graphs must use verified values or clearly labeled illustrative data. Label arrows and mark simplified memory views as conceptual. Check diagram syntax and relationships. Report actual rendering separately when checked. Keep visuals in Markdown when practical and avoid extra files or dependencies.
 - Connect mechanisms to fictional backend scenarios such as inventory, requests, logging, caching, orders, or payments. Explain relevant performance and security implications and use fictional data.
 - Describe the tempting assumption behind a mistake, reproduce it with a simple example, explain what happens, and show how to avoid it. Compare easily confused concepts with concrete behavior.
 - Use short paragraphs, descriptive headings, consistent terms, and labeled code fences. Skip filler, decorative visuals, unsupported claims, and arbitrary length targets.
@@ -18,18 +24,19 @@ Use relatable analogies when they help. Label them as simplified mental models a
 
 Use the [lesson template](templates/lesson-notes.md) and omit sections that do not apply.
 
-1. Title, learning objectives, prerequisites.
-2. Introduction, problem statement, and useful real-world analogy.
-3. Conceptual explanation, terminology, and internal mechanism.
-4. Basic runnable example, expected or verified output, and step-by-step explanation.
-5. Additional examples, incorrect and corrected approaches, and edge cases.
-6. Backend use, performance and security considerations, and comparisons.
-7. Common misconceptions and mistakes with reproduction and prevention.
-8. Independent practice links and interview preparation.
-9. Key takeaways, terms, and quick revision notes.
-10. Technical references, learning status, and verification status.
+Start with objectives and prerequisites. For a major concept, explain what it is, why it is useful, and the problem it solves. Add a simple mental model, then a diagram, runnable code, output, and a walkthrough where helpful. Build up to internals, common mistakes, backend uses, and takeaways. Adapt the order and depth to the topic. Close the lesson with practice and interview links, references, learning status, and verification.
 
 A short supporting-skills note may use purpose, syntax, example, explanation, risks, verification, and references. Interview preparation should include a simple answer, a technical explanation, examples, a common misconception, follow-ups, and backend relevance where helpful. Keep unsolved assessments separate.
+
+## Learning depth
+
+| Level | Coverage |
+| --- | --- |
+| 1 — Essential concepts | Explain in detail. Include examples, practice, and interview preparation. |
+| 2 — Practical concepts | Explain the purpose and core behavior with a useful example. |
+| 3 — Advanced internals | Build awareness or defer until the detail is needed. |
+
+Keep the notes beginner-friendly even when the learner moves quickly through familiar topics. Keep deeper explanations available for the essential concepts.
 
 ## Evidence and sources
 
