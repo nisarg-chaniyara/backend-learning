@@ -1,19 +1,31 @@
 # [Exercise ID] — [Title]
 
-Related lesson and difficulty.
+Phase and lesson. Record difficulty, exercise type, and status when known.
 
 ## Objective and problem
 
-What skill should the learner demonstrate?
+State the problem to solve and the skills it practices. Add a short application flow only if it helps.
 
-## Requirements and constraints
+## Input and requirements
 
-State required behavior and allowed tools. Exclude implementation details that give away the solution.
+Give the starting data and the required behavior. State the allowed tools and any real constraints. Keep solution steps out of the prompt.
 
-## Examples and edge cases
+## Expected outputs and edge cases
 
-Give sample inputs and observable outputs. Include relevant boundary or failure cases.
+Show the expected result for the supplied examples. Include relevant boundary or failure cases. Label runtime observations separately when they exist.
+
+## Run the exercise
+
+Give the command to run the starter or implementation from the repository root. For Python, place this README beside `main.py`. Link it from the phase index.
+
+## Run the automated tests
+
+Add the run command once the suite exists. Create `test_main.py` at the agreed learning stage. For other languages, follow their file naming conventions.
 
 ## Completion criteria
 
-Describe evidence to submit, including the implementation, tests or reproducible runs, and the learner’s explanation.
+Describe the evidence required, such as an implementation, a reproducible run, and the learner's explanation. Include unanswered complexity questions only when they are part of the exercise.
+
+## Source and review record
+
+For a reconstructed exercise, state the sources, recovered requirements, and known gaps. For a completed exercise, record verified results, assistance, and test limits here.

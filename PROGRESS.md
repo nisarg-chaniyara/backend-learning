@@ -31,7 +31,24 @@ Supplemental notes support revision. Exercise 03 records learner-authored implem
 | Documentation and runtime | The completion edition had 19 verified Python examples. After the documentation pass, all 18 current examples passed on CPython 3.14.9. Version-specific collector behavior was checked against the tagged official documentation and the local runtime. |
 | Deferred work | Advanced collector algorithms, threshold tuning, promotion experiments, and independent test writing. The database exercise simulated insertion. |
 
-**Next lesson.** Phase 1, Lesson 3 — Python Language Fundamentals, starting with numeric data types in the [roadmap](ROADMAP.md#python-language-fundamentals). Status: not started.
+**Completed lesson.** Phase 1, Lesson 3 — [Python Language Fundamentals](ROADMAP.md#python-language-fundamentals). Final mentor approval is recorded.
+
+| Evidence area | Status |
+| --- | --- |
+| Theory | **19/19 topics completed**, as confirmed by ChatGPT. [Consolidated notes](notes/phase-01-python-foundations/lesson-03-python-language-fundamentals.md) |
+| Individual conceptual assessments | All 19 completed. Topic 19, Data Structure Selection and Time & Space Complexity, scored **23/25 (92%)**. |
+| Exercise 06 — User Data Processing and Validation | [Completed within the mentor-approved scope](exercises/phase-01-python-foundations/exercise-06-user-data-processing/README.md#verified-results-and-completion). Learner implementation with review and ChatGPT-authored tests. Codex verified 12 groups and 111 passing checks. ChatGPT assigned **99.1/100** after review. [Assessment](assessments/phase-01-python-foundations/README.md#exercise-06--user-data-processing-and-validation) |
+| Exercise 07 — E-commerce Order and Invoice Processing | [Completed after re-verification](exercises/phase-01-python-foundations/exercise-07-ecommerce-order-invoice-processing/README.md#verified-results-and-completion). The learner corrected shared item list isolation. Codex verified 370 mentor checks in 14 groups and all 212 independent audit checks. The revised ChatGPT assessment is **99.40/100**. [Assessment](assessments/phase-01-python-foundations/README.md#exercise-07--e-commerce-order-and-invoice-processing) |
+| Exercise 08 — Role-Based Permissions and API Event Processing | [Completed after independent verification](exercises/phase-01-python-foundations/exercise-08-role-based-permissions-and-api-event-processing/README.md#verified-results-and-completion). Revised score **99.8/100**. Codex reproduced 963 original mentor checks, verified 991 revised permanent checks and 382 independent checks, and detected 20 mutations with the revised suite. [Assessment](assessments/phase-01-python-foundations/README.md#exercise-08--role-based-permissions-and-api-event-processing) |
+| Independent practical work | **3/3 exercises completed**, averaging **99.43/100** with **1,472/1,472** previously verified permanent checks. [Practical totals](assessments/phase-01-python-foundations/README.md#lesson-3-practical-exercise-totals) |
+| Consolidated theory assessment | **45.25/50 (90.5%), passed**. No reassessment required. [Theory assessment](assessments/phase-01-python-foundations/lesson-03-language-fundamentals-assessment.md) |
+| Interview preparation | **10/10 topics completed, 94.5/100 (94.5%), passed**. [Interview record](interview-preparation/phase-01-python-foundations/lesson-03-interview-preparation.md) |
+| Lesson documentation | Complete and approved by the mentor. No additional corrections or reassessment are required. Mermaid rendering remains unavailable locally and is non-blocking. [Verification](notes/phase-01-python-foundations/lesson-03-python-language-fundamentals.md#verification) |
+| Git commit and push | Pending explicit learner authorization. |
+
+Lessons 01, 02 and 03 have 3, 2 and 3 completed exercises respectively. The eight include guided practice, learner implementation with assisted verification, and independent practical work. Lesson 01 theory was **93%** and Lesson 02 theory was **94%**. Lesson 02 revised interview score was **79/80 (98.75%)**. [Exercise classifications](exercises/phase-01-python-foundations/README.md)
+
+**Next lesson.** Lesson 04 — [Functions and modularity](ROADMAP.md#functions-and-modularity). Preparation is limited to the roadmap and handoff. The lesson has not started.
 
 ## Supporting skills and Git setup
 
@@ -49,5 +66,6 @@ Workspace initialization and Git setup are complete. Git and GitHub remain suppo
 | First push and upstream | The first push succeeded, verifying remote write access. Local `main` tracks `origin/main`. |
 | Initial post-push checkpoint | The learner reported a clean working tree after the first push. At that checkpoint, local `HEAD` and `origin/main` both referenced `cad4960`. |
 | Lesson 1 Git milestone | The learner reported committing `9c07dd3` on `main` with message `feat(python): complete lesson 01 execution and object fundamentals`. The commit changed 15 files with 1,748 insertions and 70 deletions. The push to `origin/main` succeeded, and the working tree was clean at that reported checkpoint. |
+| Lesson 2 Git milestone | The learner reported committing `b6f8877` on `main` with message `feat(python): complete lesson 02 memory management`. The commit changed 19 files with 1,607 insertions and 26 deletions. The push to `origin/main` succeeded for range `9c07dd3..b6f8877`. At that historical checkpoint, the working tree was clean and `main` was up to date. |
 
 The learner performed the Git checks. These entries reflect historical checkpoints. [DAILY_LOG.md](DAILY_LOG.md)

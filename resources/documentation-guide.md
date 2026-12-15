@@ -28,6 +28,25 @@ Start with objectives and prerequisites. For a major concept, explain what it is
 
 A short supporting-skills note may use purpose, syntax, example, explanation, risks, verification, and references. Interview preparation should include a simple answer, a technical explanation, examples, a common misconception, follow-ups, and backend relevance where helpful. Keep unsolved assessments separate.
 
+## Practical exercise documentation
+
+Give each exercise a dedicated `README.md`. Use the [exercise template](templates/independent-exercise.md). Name the lesson and explain the problem, objectives, requirements, examples, expected outputs, constraints, and completion criteria. Add a flow diagram, edge cases, or unanswered complexity questions when they fit the actual exercise. Include run instructions for the starter and test instructions once tests exist.
+
+Use this structure for Python:
+
+```text
+exercise-XX-exercise-name/
+├── README.md
+├── main.py
+└── test_main.py
+```
+
+Create the README and starter at setup. Add `test_main.py` at the agreed stage of the learning workflow. Keep the starter and early documentation free of solution code or tests that give away the work. For another language or framework, use its normal implementation and test filenames and keep the dedicated README.
+
+The phase README is an index. Link to each exercise and list its number, name, lesson, scope, concepts, and status where known. Store the task details and review evidence in the exercise README.
+
+When reconstructing an older exercise, name the sources. Mark which instructions were preserved and which behaviors were recovered from code or tests. State what is missing. Ask the learner for the original prompt if an essential requirement is unclear. Keep expected outputs separate from dated runtime observations, and preserve the existing record of assistance and completion.
+
 ## Learning depth
 
 | Level | Coverage |

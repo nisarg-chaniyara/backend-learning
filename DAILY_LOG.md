@@ -72,3 +72,64 @@
 - Made very simple English, familiar learner examples, and clearly labeled evidence permanent documentation standards. Restored the Lesson 2 learning examples and added diagrams for memory behavior and backend workflows. The Lesson 1 pass focused on the tuple mutation diagram and its interview cross-reference.
 - Re-ran all 18 current Lesson 2 Python examples, including 11 new or changed examples, on CPython 3.14.9. All matched their displayed output. The earlier completion record of 19 examples still applies to that edition. All 24 Lesson 1 snippets and both Lesson 2 exercise suites also passed.
 - Lesson 2 remains complete and Lesson 3 remains unstarted. The guided practice classifications, assessment scores, and deferred work are preserved.
+
+## 2026-12-10 — Exercise documentation convention
+
+- Created individual READMEs for Exercises 01–05 using the existing scripts, checks, and learning records. The phase README now indexes the exercises and retains the earlier review anchors. Exercise 06 and its starter were unchanged.
+- Updated the repository instructions, guide, and template to require a dedicated exercise README and to add tests at the agreed learning stage.
+- Ran the existing Exercise 01–05 suites with `.venv/bin/python -E -B` on CPython 3.14.9. All five passed. The reconstructed prompts preserve the known examples and clearly identify gaps in the original wording. No assessment scores or completion statuses changed.
+
+## 2026-12-10 — Lesson 3 and Git continuity update
+
+- Recorded the ChatGPT-confirmed status of Lesson 3. All 19 theory topics and individual conceptual assessments are complete. Topic 19 scored 23/25 (92%). Lesson 3 remains in progress.
+- Added the run command and completion criteria to Exercise 06. Independent implementation is pending. Tests will follow implementation and ChatGPT code review. Exercises 07 and 08 are planned, with full specifications pending. The final consolidated assessment, interview preparation, and complete lesson documentation remain pending.
+- Recorded the learner-reported Lesson 2 commit `b6f8877` on `main`, with message `feat(python): complete lesson 02 memory management`. It changed 19 files with 1,607 insertions and 26 deletions. The push of `9c07dd3..b6f8877` succeeded. The learner reported a clean working tree and an up-to-date branch at that historical checkpoint.
+
+## 2026-12-10 — Exercise 06 verification and completion
+
+- The learner completed the seven tasks, review corrections, and complexity assessment. ChatGPT provided the automated tests and assigned a revised **99.1/100** after review. [Assessment](assessments/phase-01-python-foundations/README.md#exercise-06--user-data-processing-and-validation)
+- The mentor clarified the input scope after implementation. Field lengths are bounded, age conversion stays within the interpreter's supported length, and values are JSON-compatible. The README records both out-of-scope errors and the harmless change in user 101's age formatting.
+- Codex ran both scripts, independently counted 111 passing checks in 12 test groups, and reproduced all 29 documented edge cases. The input stayed unchanged and the accepted records and lookup reuse the normalized dictionaries. [Review details](exercises/phase-01-python-foundations/exercise-06-user-data-processing/README.md#verified-results-and-completion)
+- Marked Exercise 06 complete. Lesson 3 remains in progress. Exercises 07 and 08, the consolidated assessment, interview preparation, and complete lesson documentation are pending.
+
+## 2026-12-10 — Exercise 07 setup
+
+- Created the [Exercise 07 specification and starter](exercises/phase-01-python-foundations/exercise-07-ecommerce-order-invoice-processing/README.md) for independent implementation. The starter contains only the supplied data and task TODOs.
+- Verified expected values for eight invoice lines, four invoices, summary totals, and two pages. The in-memory Decimal calculation agreed with a separate integer-paisa check. The expected payable total is 12000.95 including 1776.50 in GST.
+- Exercise 07 implementation and tests remain pending. Exercise 08 is still planned. Lesson 3 remains in progress.
+
+## 2026-12-11 — Exercise 07 review, correction, and completion
+
+- The learner completed the seven tasks and revised the complexity answers with ChatGPT guidance. ChatGPT authored the suite and awarded a revised **99.40/100**. [Assessment](assessments/phase-01-python-foundations/README.md#exercise-07--e-commerce-order-and-invoice-processing)
+- In the initial review, 356 mentor checks and 211 of 212 independent checks passed. Whole-collection deep copying left normalized orders sharing one copied item list when their source orders shared a list. The mentor's representation-based fixture loader lost that sharing. The learner independently replaced the copy with a new dictionary and item list per order. ChatGPT revised the loader to preserve shared references and added 14 regression checks.
+- Codex reran both scripts on CPython 3.14.9. All 370 mentor checks in 14 groups and all 212 independent checks passed. Three separate mutation probes passed. The in-memory control with the old copy produced 367 passes and three expected failures. Integer-paisa calculations matched all eight invoice lines, four invoices, and the summary. Recorded the separate Decimal precision probes and preserved both Python files. [Verification](exercises/phase-01-python-foundations/exercise-07-ecommerce-order-invoice-processing/README.md#verified-results-and-completion)
+- Marked Exercise 07 complete. Exercises 06 and 07 account for 481 checks in the current mentor suites across their recorded runs. Lesson 3 remains in progress. Exercise 08 — Role-Based Permissions and API Event Processing is the next learning activity and has not started.
+
+## 2026-12-11 — Exercise 08 initialization
+
+- Added the specification and starter for Exercise 08. The starter contains the supplied four roles, 20 permission entries, eight users, 24 requests, filter settings, and seven task headings. The README defines the tasks, 30 edge cases, unanswered complexity questions, and the 100-mark rubric. [Exercise 08](exercises/phase-01-python-foundations/exercise-08-role-based-permissions-and-api-event-processing/README.md)
+- On CPython 3.14.9, an in-memory reference calculation verified the expected authorization outcomes, all 24 audit rows in order, summary, filtering, and pagination. Corrected two predicted resource counts to 11 for `posts` and 4 for `payments`. All other supplied checkpoints matched. The original starter data and rules were retained.
+- Exercise 08 awaits learner implementation, starting with Task 1. The mentor will add tests after implementation. Lesson 3 remains in progress, and the consolidated assessment, interview preparation, and final lesson notes remain pending.
+
+## 2026-12-14 — Exercise 08 independent review and completion
+
+- The learner implemented all seven tasks with mentor guidance. ChatGPT authored the initial tests and awarded a revised **99.8/100**, including **2.80/3** for complexity. The learner corrected the initial pagination and cumulative permission storage explanations. The assessment record preserves the three mentor deductions. [Assessment](assessments/phase-01-python-foundations/README.md#exercise-08--role-based-permissions-and-api-event-processing)
+- On CPython 3.14.9, Codex reproduced **963/963** original checks and verified **991/991** revised checks in 11 groups. The revised suite uses independently expected audit data for pagination, checks exact authorization extremes and types, and verifies shared-reference and fixture isolation. The learner's implementation was unchanged.
+- An independent audit passed **382/382** checks, including all 24 starter audit records, all eight validation priorities, shared references, and pagination boundaries. The revised permanent suite detected all 20 in-memory mutations, including six the original suite missed. [Exercise verification](exercises/phase-01-python-foundations/exercise-08-role-based-permissions-and-api-event-processing/README.md#verified-results-and-completion)
+- Marked Exercise 08 complete. Exercises 06–08 average **99.43/100** with **1,472** current permanent checks across their recorded runs. Lesson 3 remains in progress. The consolidated assessment is next, followed by interview preparation and final theory notes and review.
+
+## 2026-12-15 — Lesson 03 documentation and completion evidence
+
+- The learner reported completing all 19 theory topics, the consolidated theory assessment (**45.25/50, 90.5%**), and all ten interview topics (**94.5/100**). Both assessments passed. No reassessment was required. Exercises 06–08 retain the previously verified practical average of **99.43/100** and **1,472/1,472** permanent checks. [Assessment record](assessments/phase-01-python-foundations/lesson-03-language-fundamentals-assessment.md)
+- Added the consolidated theory notes and interview record. Preserved the supplied code and scenarios, labelled added examples, and recorded gaps in the available questions and learner answers. Codex checked 33 runnable outputs and 18 additional assertions on CPython 3.14.9. These documentation checks are separate from the historical exercise checks and mentor scores. [Notes and verification](notes/phase-01-python-foundations/lesson-03-python-language-fundamentals.md#verification)
+- Learning and assessment are complete and the documentation is ready for final mentor review. Mentor review and Git publication remain pending. Lesson 04 — Functions and modularity is next and has not started. The updated learning plan prioritizes unfamiliar and backend-critical material and uses focused practice and risk-based testing. [Learner profile](LEARNER_PROFILE.md)
+
+## 2026-12-15 — Lesson 03 mentor documentation follow-up
+
+- The mentor accepted the learning coverage, assessments, interview results, and documentation structure. Recorded the recovered comprehension and user-matching examples, added the mentor's interview feedback, corrected the complexity notes, and added pagination and secure-update diagrams. [Lesson 03 verification](notes/phase-01-python-foundations/lesson-03-python-language-fundamentals.md#verification)
+- Six focused Python outputs matched and the original user fixture verified locally. The two new Mermaid diagrams passed structural checks. Final mentor documentation approval is pending review of these corrections. Lesson 04 has not started.
+
+## 2026-12-15 — Lesson 03 final mentor approval
+
+- Recorded the mentor's final approval of Lesson 03 — Python Language Fundamentals. Learning, the three independent practical exercises, assessments, interview preparation, and documentation are complete. No additional reassessment or documentation corrections are required. [Progress](PROGRESS.md)
+- Mermaid rendering remains unavailable locally and is non-blocking. Existing scores and verification evidence were preserved. Git commit and push remain pending explicit learner authorization. Lesson 04 — Functions and modularity is next and has not started. [Lesson 03 verification](notes/phase-01-python-foundations/lesson-03-python-language-fundamentals.md#verification) · [Next lesson](ROADMAP.md#functions-and-modularity)

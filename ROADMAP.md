@@ -37,6 +37,8 @@ Build reliable Python programs and explain their behavior from execution through
 
 #### Python language fundamentals
 
+Lesson 03 learning, assessment, and documentation are complete with final mentor approval. The [consolidated notes](notes/phase-01-python-foundations/lesson-03-python-language-fundamentals.md) group the scope below into the 19 topics studied with the mentor. [Progress](PROGRESS.md) records the approval.
+
 - Numeric data types.
 - Strings.
 - Boolean values.
@@ -56,6 +58,8 @@ Build reliable Python programs and explain their behavior from execution through
 - Time and space complexity fundamentals.
 
 #### Functions and modularity
+
+This is Lesson 04. Build on names and object references, control flow, collections, and packing and unpacking. The lesson has not started.
 
 - Function definitions.
 - Parameters and arguments.

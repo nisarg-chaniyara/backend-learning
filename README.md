@@ -6,6 +6,8 @@ A portable workspace for a Flutter and Dart developer learning to design, implem
 
 The [roadmap](ROADMAP.md) covers Python foundations, web and networking, backend fundamentals, databases, FastAPI, Django, Django REST Framework, Flask, JavaScript and TypeScript, Node.js and Express, DevOps, and system design. Start familiar topics with a short diagnostic. For new topics, work from a simple example to internal behavior, independent practice, debugging, and assessment. Learn supporting tools during practical work.
 
+Lesson 03 learning, assessment, and documentation are complete with final mentor approval. Lesson 04 — Functions and modularity is next and has not started. [Lesson 03 notes](notes/phase-01-python-foundations/lesson-03-python-language-fundamentals.md) · [Progress](PROGRESS.md) · [Next topic](ROADMAP.md#functions-and-modularity)
+
 ## Run Python examples
 
 The current environment uses CPython 3.14.9, native `venv`, and pip 26.2.2. On macOS or another POSIX shell, activate the existing environment from the repository root with `source .venv/bin/activate`. In Windows PowerShell, use `.venv\Scripts\Activate.ps1` after creating a local environment. For a new machine with a compatible Python installation, create a fresh local environment with `python -m venv .venv`. Use VS Code’s interpreter selector if needed. Lesson 1 requires only the standard library.
